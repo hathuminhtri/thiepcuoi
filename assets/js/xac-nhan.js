@@ -1,11 +1,11 @@
 /* Xác nhận tham dự: link nhỏ dưới nút chỉ đường, bấm vào mở một hộp nhỏ giữa màn hình.
-   Link chỉ hiện khi GUI_VE đã có địa chỉ nhận câu trả lời. */
+   GUI_VE là địa chỉ nhận câu trả lời; khi còn trống thì hộp vẫn mở nhưng chưa gửi đi đâu. */
 (function () {
   'use strict';
   var GUI_VE = '';
 
   var link = document.querySelector('[data-xac-nhan]');
-  if (!link || !GUI_VE || !window.fetch || !window.Promise) return;
+  if (!link || !window.fetch || !window.Promise) return;
   var ben = /nha-trai/i.test(window.location.pathname) ? 't' : 'g';
   var NHO = 'xac-nhan-' + ben;
 
@@ -133,6 +133,10 @@
     if (thieu.length) {
       loi.textContent = 'Vui lòng điền nốt phần còn thiếu nhé.';
       o(thieu[0]).querySelector('input').focus();
+      return;
+    }
+    if (!GUI_VE) {
+      loi.textContent = 'Phần nhận xác nhận sẽ mở trong ít ngày tới. Trong lúc chờ, bạn nhắn trực tiếp cho MT & HT giúp nhé.';
       return;
     }
     loi.textContent = '';
