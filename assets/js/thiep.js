@@ -68,6 +68,7 @@
       name = name.replace(/\s+/g, ' ').trim().slice(0, 80);
       if (name) {
         guest.textContent = name;
+        guest.setAttribute('data-k', token);
         // mang mã khách sang trang album để lúc quay lại thiệp vẫn đúng lời chào
         Array.prototype.forEach.call(document.querySelectorAll('a[href^="album.html"]'), function (a) {
           var h = a.getAttribute('href');
@@ -76,6 +77,7 @@
       }
       guest.style.visibility = '';
       if (started) fitGuest();
+      try { document.dispatchEvent(new Event('khach')); } catch (e) { /* trình duyệt quá cũ */ }
     });
   }
 
