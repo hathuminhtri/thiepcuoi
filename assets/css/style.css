@@ -50,7 +50,7 @@ i, em { font-style: italic; font-weight: 200; }
   background: #fff;
   text-align: center;
   overflow: hidden;
-  padding: calc(147.35 * var(--u)) 0 calc(117.95 * var(--u));
+  padding: calc(147.35 * var(--u)) 0 calc(150 * var(--u));
 }
 
 @media (min-width: 640px) {
@@ -81,22 +81,22 @@ i, em { font-style: italic; font-weight: 200; }
 }
 #ngay-lanh { -webkit-text-stroke-width: calc(1.5 * var(--u)); }
 
-/* ---------- Các khối theo đúng nhịp dọc của thiết kế ---------- */
+/* ---------- Các khối: khoảng giữa hai khối rộng hơn hẳn khoảng bên trong một khối ---------- */
 
-.guest { margin-top: calc(19.75 * var(--u)); padding: 0 calc(40 * var(--u)); }
+.guest { margin-top: calc(30 * var(--u)); padding: 0 calc(40 * var(--u)); }
 
 .couple {
   width: calc(715.37 * var(--u));
   height: auto;
-  margin: calc(69.3 * var(--u)) 0 0 calc(235.15 * var(--u));
+  margin: calc(90 * var(--u)) 0 0 calc(235.15 * var(--u));
 }
 
-.invite { margin-top: calc(51.99 * var(--u)); }
+.invite { margin-top: calc(120 * var(--u)); }
 
 .names {
   position: relative;
   height: calc(326.1 * var(--u));
-  margin-top: calc(90.8 * var(--u));
+  margin-top: calc(110 * var(--u));
   font-size: calc(127.63 * var(--u));
   -webkit-text-stroke-width: calc(3 * var(--u));
   text-align: left;
@@ -109,25 +109,25 @@ i, em { font-style: italic; font-weight: 200; }
 }
 .names > span:first-child { letter-spacing: -.03em; }
 
-.journey { margin-top: calc(74.55 * var(--u)); }
+.journey { margin-top: calc(135 * var(--u)); }
 
 .motto {
   position: relative;
   height: calc(110 * var(--u));
-  margin-top: calc(31.2 * var(--u));
+  margin-top: calc(60 * var(--u));
 }
 .motto .heart { position: absolute; height: auto; }
 .motto .heart-l { left: calc(200.09 * var(--u)); top: calc(-4.61 * var(--u)); width: calc(46.89 * var(--u)); }
 .motto .heart-r { left: calc(958 * var(--u)); top: calc(60.73 * var(--u)); width: calc(32.77 * var(--u)); }
 
-.milestone { margin-top: calc(24 * var(--u)); }
+.milestone { margin-top: calc(62 * var(--u)); }
 
 /* Khung "Ngày lành tháng đẹp": 4 nơ góc + 4 nét lượn, nét dọc tự giãn theo nội dung */
 .frame {
   position: relative;
-  margin-top: calc(121.6 * var(--u));
+  margin-top: calc(190 * var(--u));
   min-height: calc(722.67 * var(--u));
-  padding: calc(var(--frame-pt, 49.62) * var(--u)) calc(124 * var(--u)) calc(109.26 * var(--u));
+  padding: calc(var(--frame-pt, 49.62) * var(--u)) calc(124 * var(--u)) calc(128 * var(--u));
 }
 .frame .f { position: absolute; pointer-events: none; }
 .f-top    { top: 0;    left: calc(69.32 * var(--u)); width: calc(1039.91 * var(--u)); height: calc(84.93 * var(--u)); }
@@ -135,20 +135,20 @@ i, em { font-style: italic; font-weight: 200; }
 .f-left   { left: calc(93.56 * var(--u));   width: calc(21.02 * var(--u)); top: calc(85.86 * var(--u));  height: calc(100% - 162.09 * var(--u)); }
 .f-right  { left: calc(1077.73 * var(--u)); width: calc(18.97 * var(--u)); top: calc(104.27 * var(--u)); height: calc(100% - 200.3 * var(--u)); }
 
-.frame .details { margin-top: calc(14.66 * var(--u)); letter-spacing: -.02em; text-wrap: balance; }
-.frame .details + .details { margin-top: 1.2em; }
+.frame .details { margin-top: calc(44 * var(--u)); letter-spacing: -.02em; text-wrap: balance; }
+.frame .details + .details { margin-top: 1.9em; }
 .frame .pill-wrap { margin-top: calc(var(--btn-gap, 54.49) * var(--u)); padding: 0; }
 
-.see-you { margin-top: calc(114.2 * var(--u)); line-height: calc(93 * var(--u)); text-align: left; }
+.see-you { margin-top: calc(190 * var(--u)); line-height: calc(93 * var(--u)); text-align: left; }
 .see-you > span { margin-left: calc(285.47 * var(--u)); text-indent: calc(127.65 * var(--u)); }
 
 .bouquet {
   width: calc(276.1 * var(--u));
   height: auto;
-  margin: calc(79.4 * var(--u)) 0 0 calc(427.01 * var(--u));
+  margin: calc(90 * var(--u)) 0 0 calc(427.01 * var(--u));
 }
 
-.album-link { margin-top: calc(57.94 * var(--u)); }
+.album-link { margin-top: calc(86 * var(--u)); }
 
 /* Hai nhà: hình vẽ đặt đúng vị trí của thiết kế, chữ chạy cạnh bên */
 .nha {
@@ -157,8 +157,8 @@ i, em { font-style: italic; font-weight: 200; }
   font-weight: 300;
   letter-spacing: -.02em;
 }
-.nha-trai { margin-top: calc(80 * var(--u)); padding-top: calc(101.7 * var(--u)); min-height: calc(452 * var(--u)); text-align: left; }
-.nha-gai  { margin-top: calc(110 * var(--u)); padding-top: calc(23 * var(--u)); min-height: calc(445 * var(--u)); text-align: right; }
+.nha-trai { margin-top: calc(180 * var(--u)); padding-top: calc(101.7 * var(--u)); min-height: calc(452 * var(--u)); text-align: left; }
+.nha-gai  { margin-top: calc(190 * var(--u)); padding-top: calc(23 * var(--u)); min-height: calc(445 * var(--u)); text-align: right; }
 .nha-ve { position: absolute; top: 0; height: auto; pointer-events: none; }
 .nha-trai .nha-ve { left: calc(613 * var(--u)); width: calc(464 * var(--u)); }
 .nha-gai .nha-ve  { left: calc(151 * var(--u)); width: calc(213 * var(--u)); }
@@ -166,18 +166,18 @@ i, em { font-style: italic; font-weight: 200; }
 .nha-gai .nha-ten { left: calc(456 * var(--u) - min(7 * (var(--fs) - 36 * var(--u)), 72 * var(--u))); top: calc(66 * var(--u)); width: calc(200 * var(--u)); }
 @media (max-width: 350px) { .nha { font-size: 12.5px; } }
 .nha-chu { position: relative; }
-.nha-chu + .nha-chu { margin-top: 1.2em; }
+.nha-chu + .nha-chu { margin-top: 1.7em; }
 
 .closing { margin-top: calc(62.55 * var(--u)); }
-.nha + .closing { margin-top: calc(96 * var(--u)); }
+.nha + .closing { margin-top: calc(190 * var(--u)); }
 
 .dove {
   width: calc(99.49 * var(--u));
   height: auto;
-  margin: calc(34.77 * var(--u)) 0 0 calc(539.9 * var(--u));
+  margin: calc(58 * var(--u)) 0 0 calc(539.9 * var(--u));
 }
 
-.sign { margin-top: calc(21.15 * var(--u)); }
+.sign { margin-top: calc(44 * var(--u)); }
 
 /* ---------- Nút ---------- */
 
@@ -213,7 +213,7 @@ i, em { font-style: italic; font-weight: 200; }
 .pill:active { background: var(--olive-soft); color: var(--olive); transform: scale(.98); transition-duration: 0s; }
 
 /* ---------- Xác nhận tham dự ---------- */
-.xn-link { margin-top: calc(30 * var(--u)); }
+.xn-link { margin-top: calc(44 * var(--u)); }
 .xn-link a { display: inline-block; padding: .3em 0; color: var(--olive); font-size: max(13px, calc(33 * var(--u))); letter-spacing: -.01em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; cursor: var(--tay); -webkit-tap-highlight-color: transparent; }
 .xn-link a[hidden] { display: none; }
 .xn-link a:hover { text-decoration-thickness: 2px; }
