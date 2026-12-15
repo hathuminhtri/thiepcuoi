@@ -191,6 +191,60 @@ i, em { font-style: italic; font-weight: 200; }
 .pill:active { transform: scale(.98); }
 .pill:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
 
+/* Hai nút chính (chỉ đường, album): nền olive đậm, có biểu tượng và vầng sáng nhịp nhẹ để khách không bỏ qua */
+.pill-cta {
+  position: relative;
+  gap: .6em;
+  padding: .72em 1.15em .72em 1.2em;
+  background: var(--olive);
+  color: #fff;
+  font-size: max(15px, calc(38 * var(--u)));
+  line-height: 1.28;
+  box-shadow: 0 .35em 1.1em rgba(75, 82, 37, .3);
+  transition: background-color .35s var(--ease), transform .45s var(--ease-out), box-shadow .45s var(--ease-out);
+}
+.pill-cta svg { flex: none; width: 1.5em; height: 1.5em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pill-cta .pill-go { width: 1.15em; height: 1.15em; stroke-width: 2; transition: transform .45s var(--ease-out); }
+.pill-cta::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.pill-cta:active { transform: scale(.97); }
+.pill-cta:hover { background: var(--olive); }
+@media (hover: hover) {
+  .pill-cta:hover { background: #485021; transform: translateY(-3px) scale(1.025); box-shadow: 0 .7em 1.7em rgba(75, 82, 37, .42); }
+  .pill-cta:hover .pill-go { transform: translateX(.3em); }
+  .pill-cta:hover::after { animation: none; }
+  .pill-cta:active { transform: scale(.98); }
+}
+.pill-cta:focus-visible { background: #485021; outline-width: 3px; }
+
+/* ---------- Nút nhạc nền ---------- */
+.nhac {
+  position: fixed;
+  z-index: 20;
+  right: max(14px, calc((100vw - var(--card)) / 2 + 14px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--olive);
+  font: inherit;
+  font-size: 14px;
+  box-shadow: 0 0 0 1px rgba(95, 103, 48, .28), 0 4px 14px rgba(40, 42, 20, .16);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.nhac-nut { position: relative; display: grid; place-items: center; width: 44px; height: 44px; }
+.nhac svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.nhac.is-on .nhac-gach { opacity: 0; }
+.nhac-gach { transition: opacity .25s; }
+.nhac-nhan { line-height: 1.7; max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width .6s var(--ease-out), opacity .4s, padding .6s var(--ease-out); }
+.nhac.is-moi .nhac-nhan { max-width: 12em; padding-left: 16px; opacity: 1; }
+.nhac:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
+.is-album .nhac { background: #f4eddc; }
+.is-album .nhac:focus-visible { outline-color: #f4eddc; }
+
 /* ---------- Chuyển động (chỉ khi có JS và người xem không tắt hiệu ứng) ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -224,6 +278,9 @@ i, em { font-style: italic; font-weight: 200; }
   .js .frame.is-in .f-right { animation-name: drawY; animation-delay: .3s; }
   .js .frame.is-in .f-bottom { animation-delay: .15s; }
 
+  .js .is-in > .pill-cta::after { animation: nhip 2.8s ease-out 1.2s infinite; }
+  .nhac.is-on svg { animation: dua 3.2s ease-in-out infinite alternate; }
+
   .heart { animation: float 5.5s ease-in-out infinite alternate; }
   .heart-r { animation-delay: -2.2s; animation-duration: 6.5s; }
 }
@@ -231,6 +288,14 @@ i, em { font-style: italic; font-weight: 200; }
 @keyframes write {
   from { clip-path: polygon(-15% -60%, -15% -60%, -15% 160%, -15% 160%); }
   to   { clip-path: polygon(-15% -60%, 115% -60%, 115% 160%, -15% 160%); }
+}
+@keyframes nhip {
+  0%   { box-shadow: 0 0 0 0 rgba(95, 103, 48, .5); }
+  55%, 100% { box-shadow: 0 0 0 .85em rgba(95, 103, 48, 0); }
+}
+@keyframes dua {
+  from { transform: rotate(-9deg); }
+  to   { transform: rotate(9deg); }
 }
 @keyframes drawX {
   from { clip-path: polygon(50% -20%, 50% -20%, 50% 120%, 50% 120%); }
@@ -310,24 +375,14 @@ i, em { font-style: italic; font-weight: 200; }
 .crest {
   position: absolute;
   z-index: 2;
-  top: calc(92 * var(--u));
-  left: calc(50% - 116 * var(--u));
-  width: calc(232 * var(--u));
-  aspect-ratio: 300 / 410;
+  top: calc(74 * var(--u));
+  left: calc(50% - 138 * var(--u));
+  width: calc(276 * var(--u));
+  aspect-ratio: 868 / 1110;
 }
 .crest img { position: absolute; }
 .crest-frame { inset: 0; width: 100%; height: 100%; }
-.crest-calla { left: 50%; top: 15%; height: 64%; width: auto; translate: -50% 0; }
-.crest-mono {
-  position: absolute;
-  top: 61%;
-  font-size: max(8.5px, calc(20 * var(--u)));
-  line-height: 1.35;
-  letter-spacing: .2em;
-  color: var(--cream);
-}
-.crest-l { left: 20%; }
-.crest-r { right: 19.5%; text-align: right; }
+.crest-calla { left: 51.4%; top: 20.2%; height: 62%; width: auto; translate: -50% 0; }
 .cover-title, .cover-kicker { position: absolute; left: 0; right: 0; z-index: 2; }
 .cover-title { top: calc(452 * var(--u)); font-size: calc(128 * var(--u)); -webkit-text-stroke-width: calc(3 * var(--u)); }
 .cover-kicker { top: calc(626 * var(--u)); }
