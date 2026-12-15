@@ -285,6 +285,14 @@ i, em { font-style: italic; font-weight: 200; }
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
+/* Thiệp và album mở phủ lên nhau để nhạc không ngắt */
+.khung { position: fixed; inset: 0; z-index: 90; background: #fff; opacity: 0; transition: opacity .3s var(--ease); }
+.khung[data-trang="album.html"] { background: var(--olive); }
+.khung.is-open { opacity: 1; }
+@media (min-width: 640px) { .khung, .khung[data-trang="album.html"] { background: var(--paper); } }
+.khung iframe { display: block; width: 100%; height: 100%; border: 0; }
+.nhung { overscroll-behavior: none; }
+
 .nhac-nut { position: relative; display: grid; place-items: center; width: 44px; height: 44px; }
 .nhac svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .nhac.is-on .nhac-gach { opacity: 0; }
@@ -769,4 +777,4 @@ i, em { font-style: italic; font-weight: 200; }
 @media (hover: none) and (max-width: 640px) {
   .lb-prev, .lb-next { display: none; } /* trên điện thoại: vuốt trái/phải */
 }
-body.lb-lock { overflow: hidden; }
+body.lb-lock, body.khung-lock { overflow: hidden; }
