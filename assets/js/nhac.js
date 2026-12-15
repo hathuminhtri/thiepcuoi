@@ -4,7 +4,7 @@
    - Khách tắt nhạc thì các trang sau cũng giữ im lặng; chuyển trang thì nghe tiếp từ đoạn đang dở */
 (function () {
   'use strict';
-  var SRC = 'assets/nhac/nhac-nen.m4a?v=1';
+  var SRC = 'assets/nhac/nhac-nen.m4a?v=2';
   var FADE_IN = 2500, FADE_OUT = 450;
 
   function get(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } }
