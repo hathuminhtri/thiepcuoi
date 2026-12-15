@@ -45,12 +45,15 @@
             luaChon('thamdu', 'co', 'Tham dự') + luaChon('thamdu', 'khong', 'Không thể tham dự') + '</div></fieldset>' +
           '<div class="xn-di">' +
             '<label class="xn-o" data-o="songuoi"><span class="xn-l">Số người tham dự</span><input name="songuoi" type="text" maxlength="60" autocomplete="off" placeholder="Ví dụ: 2 người lớn, 1 bé"></label>' +
-            '<fieldset class="xn-o" data-o="dichuyen"><legend class="xn-l">Phương án di chuyển</legend>' +
-              luaChon('dichuyen', 'tu', 'Tự di chuyển') +
-              luaChon('dichuyen', 'landmark', 'Di chuyển cùng đoàn tại Landmark72') +
-              luaChon('dichuyen', 'caugiay', 'Di chuyển cùng đoàn tại Công viên Cầu Giấy') + '</fieldset>' +
+            '<fieldset class="xn-o" data-o="dichuyen"><legend class="xn-l">Phương án di chuyển</legend><div class="xn-xo">' +
+              '<button class="xn-nut" type="button" aria-expanded="false" aria-controls="xn-ds"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button>' +
+              '<div class="xn-ds" id="xn-ds" hidden>' +
+                luaChon('dichuyen', 'tu', 'Tự di chuyển') +
+                luaChon('dichuyen', 'landmark', 'Di chuyển cùng đoàn tại Landmark72 <small>(Dự kiến 14:00 ngày 1/1/2027)</small>') +
+                luaChon('dichuyen', 'caugiay', 'Di chuyển cùng đoàn tại CV Cầu Giấy <small>(Dự kiến 14:15 ngày 1/1/2027)</small>') +
+              '</div></div></fieldset>' +
           '</div>' +
-          '<label class="xn-o" data-o="loinhan"><span class="xn-l">Lời nhắn đến MT &amp; HT</span><textarea name="loinhan" rows="3" maxlength="600"></textarea></label>' +
+          '<label class="xn-o" data-o="loinhan"><span class="xn-l">Lời nhắn đến MT &amp; HT</span><textarea name="loinhan" rows="2" maxlength="600"></textarea></label>' +
           '<p class="xn-loi" role="alert"></p>' +
           '<button class="pill xn-gui" type="submit">Gửi xác nhận</button>' +
         '</form>' +
@@ -63,6 +66,13 @@
     hop.querySelector('.xn-xong button').addEventListener('click', dong);
     hop.addEventListener('keydown', phim);
     form.addEventListener('change', anHien);
+    var nutXo = hop.querySelector('.xn-nut'), ds = hop.querySelector('.xn-ds');
+    nutXo.addEventListener('click', function () { xo(ds.hidden); });
+    // Bấm chọn hoặc Enter thì danh sách thu lại; phím mũi tên chỉ đổi lựa chọn
+    ds.addEventListener('click', function (e) { if (e.detail && e.target.name) { xo(false); nutXo.focus({ preventScroll: true }); } });
+    ds.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.target.checked = true; anHien(); xo(false); nutXo.focus(); } });
+    hop.addEventListener('pointerdown', function (e) { if (!e.target.closest('.xn-xo')) xo(false); });
+    ds.addEventListener('focusout', function (e) { if (e.relatedTarget && e.relatedTarget !== hop.firstChild && !e.relatedTarget.closest('.xn-xo')) xo(false); });
     form.addEventListener('input', function (e) {
       var x = e.target.closest('.xn-o');
       if (x) x.classList.remove('is-thieu');
@@ -72,7 +82,22 @@
   }
   function chon(ten) { var r = form.querySelector('[name="' + ten + '"]:checked'); return r ? r.value : ''; }
   function o(ten) { return form.querySelector('[data-o="' + ten + '"]'); }
-  function anHien() { form.querySelector('.xn-di').hidden = chon('thamdu') === 'khong'; }
+  function anHien() {
+    form.querySelector('.xn-di').hidden = chon('thamdu') === 'khong';
+    var r = form.querySelector('[name="dichuyen"]:checked'), nut = form.querySelector('.xn-nut');
+    nut.classList.toggle('is-chon', !!r);
+    nut.firstChild.innerHTML = r ? r.nextSibling.innerHTML : 'Chọn phương án di chuyển';
+  }
+  // Danh sách phương án di chuyển: mở ra, thu lại
+  function xo(mo) {
+    var ds = hop.querySelector('.xn-ds');
+    if (ds.hidden === !mo) return;
+    ds.hidden = !mo;
+    hop.querySelector('.xn-nut').setAttribute('aria-expanded', String(mo));
+    if (!mo) return;
+    (ds.querySelector(':checked') || ds.querySelector('input')).focus({ preventScroll: true });
+    ds.scrollIntoView({ block: 'nearest' });
+  }
 
   function mo(e) {
     e.preventDefault();
@@ -91,6 +116,7 @@
       });
     }
     anHien();
+    xo(false);
     truoc = document.activeElement;
     hop.hidden = false;
     document.body.classList.add('lb-lock');
@@ -106,7 +132,10 @@
   }
   // Esc để đóng; Tab chỉ chạy vòng trong hộp
   function phim(e) {
-    if (e.key === 'Escape') { dong(); return; }
+    if (e.key === 'Escape') {
+      if (hop.querySelector('.xn-ds').hidden) dong(); else { xo(false); hop.querySelector('.xn-nut').focus(); }
+      return;
+    }
     if (e.key !== 'Tab') return;
     var ds = Array.prototype.filter.call(hop.querySelectorAll('button, input, textarea'), function (x) { return x.offsetParent && !x.disabled; });
     var dau = ds[0], cuoi = ds[ds.length - 1];
@@ -132,7 +161,7 @@
     Array.prototype.forEach.call(form.querySelectorAll('.xn-o'), function (x) { x.classList.toggle('is-thieu', thieu.indexOf(x.getAttribute('data-o')) > -1); });
     if (thieu.length) {
       loi.textContent = 'Vui lòng điền nốt phần còn thiếu nhé.';
-      o(thieu[0]).querySelector('input').focus();
+      o(thieu[0]).querySelector('button, input').focus();
       return;
     }
     if (!GUI_VE) {
