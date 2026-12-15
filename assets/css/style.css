@@ -184,37 +184,13 @@ i, em { font-style: italic; font-weight: 200; }
   border: 0;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color .3s var(--ease), transform .3s var(--ease);
+  transition: background-color .3s var(--ease), color .3s var(--ease), transform .3s var(--ease);
 }
 @media (max-width: 374px) { .pill { white-space: normal; text-wrap: balance; } }
-.pill:hover { background: var(--olive-press); }
-.pill:active { transform: scale(.98); }
-.pill:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
-
-/* Hai nút chính (chỉ đường, album): nền olive đậm, có biểu tượng và vầng sáng nhịp nhẹ để khách không bỏ qua */
-.pill-cta {
-  position: relative;
-  gap: .6em;
-  padding: .72em 1.15em .72em 1.2em;
-  background: var(--olive);
-  color: #fff;
-  font-size: max(15px, calc(38 * var(--u)));
-  line-height: 1.28;
-  box-shadow: 0 .35em 1.1em rgba(75, 82, 37, .3);
-  transition: background-color .35s var(--ease), transform .45s var(--ease-out), box-shadow .45s var(--ease-out);
-}
-.pill-cta svg { flex: none; width: 1.5em; height: 1.5em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.pill-cta .pill-go { width: 1.15em; height: 1.15em; stroke-width: 2; transition: transform .45s var(--ease-out); }
-.pill-cta::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
-.pill-cta:active { transform: scale(.97); }
-.pill-cta:hover { background: var(--olive); }
-@media (hover: hover) {
-  .pill-cta:hover { background: #485021; transform: translateY(-3px) scale(1.025); box-shadow: 0 .7em 1.7em rgba(75, 82, 37, .42); }
-  .pill-cta:hover .pill-go { transform: translateX(.3em); }
-  .pill-cta:hover::after { animation: none; }
-  .pill-cta:active { transform: scale(.98); }
-}
-.pill-cta:focus-visible { background: #485021; outline-width: 3px; }
+/* Bình thường giữ nền nhạt như thiết kế; rê chuột, focus hoặc chạm tay thì đậm hẳn lên */
+@media (hover: hover) { .pill:hover { background: var(--olive); color: #fff; } }
+.pill:focus-visible { background: var(--olive); color: #fff; outline: 2px solid var(--olive); outline-offset: 3px; }
+.pill:active { background: var(--olive); color: #fff; transform: scale(.98); transition-duration: 0s; }
 
 /* ---------- Nút nhạc nền ---------- */
 .nhac {
@@ -278,7 +254,6 @@ i, em { font-style: italic; font-weight: 200; }
   .js .frame.is-in .f-right { animation-name: drawY; animation-delay: .3s; }
   .js .frame.is-in .f-bottom { animation-delay: .15s; }
 
-  .js .is-in > .pill-cta::after { animation: nhip 2.8s ease-out 1.2s infinite; }
   .nhac.is-on svg { animation: dua 3.2s ease-in-out infinite alternate; }
 
   .heart { animation: float 5.5s ease-in-out infinite alternate; }
@@ -288,10 +263,6 @@ i, em { font-style: italic; font-weight: 200; }
 @keyframes write {
   from { clip-path: polygon(-15% -60%, -15% -60%, -15% 160%, -15% 160%); }
   to   { clip-path: polygon(-15% -60%, 115% -60%, 115% 160%, -15% 160%); }
-}
-@keyframes nhip {
-  0%   { box-shadow: 0 0 0 0 rgba(95, 103, 48, .5); }
-  55%, 100% { box-shadow: 0 0 0 .85em rgba(95, 103, 48, 0); }
 }
 @keyframes dua {
   from { transform: rotate(-9deg); }
@@ -568,7 +539,7 @@ i, em { font-style: italic; font-weight: 200; }
 
 /* ---------- Nút viền kem ---------- */
 .pill-kem { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 1px rgba(244, 237, 220, .6); }
-.pill-kem:hover { background: rgba(244, 237, 220, .12); }
+.pill-kem:hover, .pill-kem:focus-visible, .pill-kem:active { background: rgba(244, 237, 220, .12); color: var(--cream); }
 .pill-kem:focus-visible { outline-color: var(--cream); }
 
 /* ---------- Video love story ---------- */
