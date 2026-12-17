@@ -1,8 +1,8 @@
 /* Xác nhận tham dự: link nhỏ dưới nút chỉ đường, bấm vào mở một hộp nhỏ giữa màn hình.
-   GUI_VE là địa chỉ nhận câu trả lời; khi còn trống thì hộp vẫn mở nhưng chưa gửi đi đâu. */
+   GUI_VE là địa chỉ nhận câu trả lời: chỉ ghi vào được, không đọc ra được. */
 (function () {
   'use strict';
-  var GUI_VE = '';
+  var GUI_VE = 'https://script.google.com/macros/s/AKfycbwRzquzwJcWBaDEKC82xq6dNSIAIbNXCDfRjjmD-B--dw3hl1dYEBQk11tDOFlTwTt-/exec';
 
   var link = document.querySelector('[data-xac-nhan]');
   if (!link || !window.fetch || !window.Promise) return;
