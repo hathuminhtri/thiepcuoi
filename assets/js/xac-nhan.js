@@ -8,6 +8,7 @@
   if (!link || !window.fetch || !window.Promise) return;
   var ben = /nha-trai/i.test(window.location.pathname) ? 't' : 'g';
   var NHO = 'xac-nhan-' + ben;
+  var CO_XE = ben === 'g'; // chỉ nhà gái có xe đón, thiệp nhà trai không hỏi phương án di chuyển
 
   function doc() { try { return JSON.parse(window.localStorage.getItem(NHO)) || {}; } catch (e) { return {}; } }
   function ghi(v) { try { window.localStorage.setItem(NHO, JSON.stringify(v)); } catch (e) { /* chế độ ẩn danh: bỏ qua */ } }
@@ -38,20 +39,20 @@
         '<button class="xn-dong" type="button" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
         '<h2 class="script xn-t" id="xn-t">Xác nhận tham dự</h2>' +
         '<form class="xn-form" novalidate>' +
-          '<p class="xn-mo">Vui lòng xác nhận sự tham gia và phương án di chuyển để gia đình chuẩn bị đón tiếp một cách chu đáo nhất nhé!<br>Trân trọng cảm ơn <svg class="xn-tim" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3.800 15.300 3.800 9.400A4.300 4.300 0 0 1 12 7.500a4.300 4.300 0 0 1 8.200 1.900C20.200 15.300 12 20 12 20Z"/></svg></p>' +
+          '<p class="xn-mo">Vui lòng xác nhận sự tham gia ' + (CO_XE ? 'và phương án di chuyển ' : '') + 'để gia đình chuẩn bị đón tiếp một cách chu đáo nhất nhé!<br>Trân trọng cảm ơn <svg class="xn-tim" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3.800 15.300 3.800 9.400A4.300 4.300 0 0 1 12 7.500a4.300 4.300 0 0 1 8.200 1.900C20.200 15.300 12 20 12 20Z"/></svg></p>' +
           '<p class="xn-khach" hidden>Khách mời: <b></b></p>' +
           '<label class="xn-o" data-o="ten" hidden><span class="xn-l">Tên khách mời</span><input name="ten" type="text" maxlength="80" autocomplete="name"></label>' +
           '<fieldset class="xn-o" data-o="thamdu"><legend class="xn-l">Xác nhận tham dự?</legend><div class="xn-hai">' +
             luaChon('thamdu', 'co', 'Tham dự') + luaChon('thamdu', 'khong', 'Không thể tham dự') + '</div></fieldset>' +
           '<div class="xn-di">' +
             '<label class="xn-o" data-o="songuoi"><span class="xn-l">Số người tham dự</span><input name="songuoi" type="text" maxlength="60" autocomplete="off" placeholder="Ví dụ: 2 người lớn, 1 bé"></label>' +
-            '<fieldset class="xn-o" data-o="dichuyen"><legend class="xn-l">Phương án di chuyển</legend><div class="xn-xo">' +
+            (!CO_XE ? '' : '<fieldset class="xn-o" data-o="dichuyen"><legend class="xn-l">Phương án di chuyển</legend><div class="xn-xo">' +
               '<button class="xn-nut" type="button" aria-expanded="false" aria-controls="xn-ds"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button>' +
               '<div class="xn-ds" id="xn-ds" hidden>' +
                 luaChon('dichuyen', 'tu', 'Tự di chuyển') +
                 luaChon('dichuyen', 'landmark', 'Di chuyển cùng đoàn tại Landmark72 <small>(Dự kiến 14:00 ngày 1/1/2027)</small>') +
                 luaChon('dichuyen', 'caugiay', 'Di chuyển cùng đoàn tại CV Cầu Giấy <small>(Dự kiến 14:15 ngày 1/1/2027)</small>') +
-              '</div></div></fieldset>' +
+              '</div></div></fieldset>') +
           '</div>' +
           '<label class="xn-o" data-o="loinhan"><span class="xn-l">Lời nhắn đến MT &amp; HT</span><textarea name="loinhan" rows="2" maxlength="600"></textarea></label>' +
           '<p class="xn-loi" role="alert"></p>' +
@@ -66,6 +67,15 @@
     hop.querySelector('.xn-xong button').addEventListener('click', dong);
     hop.addEventListener('keydown', phim);
     form.addEventListener('change', anHien);
+    form.addEventListener('input', function (e) {
+      var x = e.target.closest('.xn-o');
+      if (x) x.classList.remove('is-thieu');
+      if (!form.querySelector('.is-thieu')) form.querySelector('.xn-loi').textContent = '';
+    });
+    form.addEventListener('submit', gui);
+    if (CO_XE) dungXo();
+  }
+  function dungXo() {
     var nutXo = hop.querySelector('.xn-nut'), ds = hop.querySelector('.xn-ds');
     nutXo.addEventListener('click', function () { xo(ds.hidden); });
     // Bấm chọn hoặc Enter thì danh sách thu lại; phím mũi tên chỉ đổi lựa chọn
@@ -73,17 +83,12 @@
     ds.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.target.checked = true; anHien(); xo(false); nutXo.focus(); } });
     hop.addEventListener('pointerdown', function (e) { if (!e.target.closest('.xn-xo')) xo(false); });
     ds.addEventListener('focusout', function (e) { if (e.relatedTarget && e.relatedTarget !== hop.firstChild && !e.relatedTarget.closest('.xn-xo')) xo(false); });
-    form.addEventListener('input', function (e) {
-      var x = e.target.closest('.xn-o');
-      if (x) x.classList.remove('is-thieu');
-      if (!form.querySelector('.is-thieu')) form.querySelector('.xn-loi').textContent = '';
-    });
-    form.addEventListener('submit', gui);
   }
   function chon(ten) { var r = form.querySelector('[name="' + ten + '"]:checked'); return r ? r.value : ''; }
   function o(ten) { return form.querySelector('[data-o="' + ten + '"]'); }
   function anHien() {
     form.querySelector('.xn-di').hidden = chon('thamdu') === 'khong';
+    if (!CO_XE) return;
     var r = form.querySelector('[name="dichuyen"]:checked'), nut = form.querySelector('.xn-nut');
     nut.classList.toggle('is-chon', !!r);
     nut.firstChild.innerHTML = r ? r.nextSibling.innerHTML : 'Chọn phương án di chuyển';
@@ -91,7 +96,7 @@
   // Danh sách phương án di chuyển: mở ra, thu lại
   function xo(mo) {
     var ds = hop.querySelector('.xn-ds');
-    if (ds.hidden === !mo) return;
+    if (!ds || ds.hidden === !mo) return;
     ds.hidden = !mo;
     hop.querySelector('.xn-nut').setAttribute('aria-expanded', String(mo));
     if (!mo) return;
@@ -133,7 +138,8 @@
   // Esc để đóng; Tab chỉ chạy vòng trong hộp
   function phim(e) {
     if (e.key === 'Escape') {
-      if (hop.querySelector('.xn-ds').hidden) dong(); else { xo(false); hop.querySelector('.xn-nut').focus(); }
+      var ds = hop.querySelector('.xn-ds');
+      if (!ds || ds.hidden) dong(); else { xo(false); hop.querySelector('.xn-nut').focus(); }
       return;
     }
     if (e.key !== 'Tab') return;
@@ -148,7 +154,7 @@
     var loi = form.querySelector('.xn-loi'), nut = form.querySelector('.xn-gui'), k = maKhach(), di = chon('thamdu') !== 'khong';
     var v = {
       ben: ben, k: k, thamdu: chon('thamdu'), ten: k ? '' : form.elements.ten.value.trim(),
-      songuoi: di ? form.elements.songuoi.value.trim() : '', dichuyen: di ? chon('dichuyen') : '',
+      songuoi: di ? form.elements.songuoi.value.trim() : '', dichuyen: !di ? '' : CO_XE ? chon('dichuyen') : 'tu',
       loinhan: form.elements.loinhan.value.trim(), may: ''
     };
     // một máy xác nhận hộ nhiều người bằng link chung thì mỗi tên là một dòng riêng
